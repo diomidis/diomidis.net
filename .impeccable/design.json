@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "name": "diomidis.net",
+  "world": "Quiet Personal",
+  "routes": ["/", "/cv", "/Diomidis-Anadiotis-CV.pdf"],
+  "tokens": {
+    "colors": {
+      "light": {
+        "quietGround": "#FAF9F7",
+        "quietInk": "#18181B",
+        "quietSecondary": "#46464C",
+        "quietMuted": "#64646C",
+        "quietRule": "#E7E5E0",
+        "quietAccent": "#1D4ED8"
+      },
+      "dark": {
+        "quietGround": "#111113",
+        "quietInk": "#EDEDEF",
+        "quietSecondary": "#A1A1AA",
+        "quietMuted": "#82828C",
+        "quietRule": "#232327",
+        "quietAccent": "#60A5FA"
+      }
+    },
+    "typography": {
+      "sans": "\"Schibsted Grotesk\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "selfHostedFonts": [
+        "public/fonts/schibsted-grotesk-latin.woff2",
+        "public/fonts/schibsted-grotesk-latin-ext.woff2"
+      ]
+    }
+  }
+}

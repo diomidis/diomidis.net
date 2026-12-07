@@ -35,8 +35,11 @@ bin/published.js
 test/**/public
 .gatsby-context.js
 .DS_Store
-public/
 node_modules/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json
 e2e-tests/gatsby-pnp/
 __diff_output__/
 .cache/

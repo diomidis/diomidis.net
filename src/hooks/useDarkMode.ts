@@ -1,38 +1,34 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+
+const STORAGE_KEY = 'darkMode';
 
 export const useDarkMode = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    // Check localStorage first
-    const stored = localStorage.getItem('darkMode');
-    if (stored !== null) {
-      return JSON.parse(stored);
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored !== null) {
+        return JSON.parse(stored);
+      }
+    } catch {
+      // Ignore storage access errors
     }
-    
-    // Fall back to system preference
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    
-    // Store preference
-    localStorage.setItem('darkMode', JSON.stringify(isDark));
+    root.classList.toggle('dark', isDark);
   }, [isDark]);
 
-  // Listen for system preference changes
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
+
     const handleChange = (e: MediaQueryListEvent) => {
-      // Only update if user hasn't set a preference
-      const stored = localStorage.getItem('darkMode');
-      if (stored === null) {
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === null) {
+          setIsDark(e.matches);
+        }
+      } catch {
         setIsDark(e.matches);
       }
     };
@@ -41,7 +37,17 @@ export const useDarkMode = () => {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  const toggle = () => setIsDark(!isDark);
+  const toggle = useCallback(() => {
+    setIsDark((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  }, []);
 
   return { isDark, toggle };
 };
